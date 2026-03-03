@@ -11,6 +11,7 @@ def exist_db():
 
     cursor = conn.cursor()
 
+
     cursor.execute('''
         CREATE TABLE IF NOT EXISTS lists (
             id         INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -31,6 +32,28 @@ def exist_db():
     conn.commit()
 
     conn.close()
+
+def seed_db():  # <-- gleiche Ebene wie exist_db!
+    exist_db()
+    conn = sqlite3.connect(DB_PATH)
+    cursor = conn.cursor()
+    for list_number in range(1, 4):
+        cursor.execute("INSERT INTO lists (list_number) VALUES (?)", (list_number,))
+        list_id = cursor.lastrowid
+        items = [
+            ("Milch",), ("Brot",), ("Eier",)
+        ] if list_number == 1 else [
+            ("Butter",), ("Käse",)
+        ] if list_number == 2 else [
+            ("Apfel",), ("Banane",), ("Orange",), ("Trauben",)
+        ]
+        cursor.executemany(
+            "INSERT INTO items (list_id, name) VALUES (?, ?)",
+            [(list_id, name) for (name,) in items]
+        )
+    conn.commit()
+    conn.close()
+    print("Testdaten eingefügt!")
 
 
 
@@ -53,3 +76,38 @@ def create_list():
     conn.close()
 
     return new_list_id, next_number
+
+def get_items_by_list(list_id):
+    conn = sqlite3.connect(DB_PATH)
+    cursor = conn.cursor()
+
+
+    cursor.execute("SELECT * FROM items WHERE list_id = ?", (list_id,))
+    items = cursor.fetchall()
+
+    conn.close()
+    return items
+
+def get_all_items():
+    conn = sqlite3.connect(DB_PATH)
+    cursor = conn.cursor()
+    cursor.execute("SELECT * FROM items")
+    items = cursor.fetchall()
+    conn.close()
+    return items
+
+
+if __name__ == "__main__":
+    seed_db()
+
+    conn = sqlite3.connect(DB_PATH)
+    cursor = conn.cursor()
+
+    cursor.execute('''SELECT * FROM lists''')
+    print("Listen: ", cursor.fetchall())
+
+    cursor.execute('''SELECT * FROM items''')
+    print("Items: ", cursor.fetchall())
+
+    conn.close()
+

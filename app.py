@@ -1,5 +1,5 @@
 from flask import Flask, render_template, redirect, url_for
-from database import exist_db, create_list, DB_PATH
+from database import exist_db, create_list, DB_PATH, get_items_by_list, get_all_items
 
 import sqlite3
 import os
@@ -14,8 +14,10 @@ def home():
 @app.route("/startPage", methods=["POST"])
 def createList():
     exist_db()
-    list_id, list_nuber = create_list()
-    return redirect(url_for("showList", list_id=list_id))
+    list_id, list_number = create_list()
+    #items = get_items_by_list(list_id)
+    items = get_all_items()
+    return render_template("list.html", items=items, list_id=list_id)
 
 @app.route("/list/<int:list_id>")
 def showList(list_id):

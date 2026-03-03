@@ -7,17 +7,24 @@
 </head>
 <body>
 <center>
-
     <h1>
         Schindlers Shopping List
 </h1>
-{% if items %}
-{% for item in items %}
-<p>{{ item['name'] }}</p>
-{% endfor %}
-{% else %}
-<p>Noch keine Einträge vorhanden.</p>
-{% endif %}
+    <table>
+        <tr>
+            <th>ID</th>
+            <th>List Number</th>
+            <th>Name</th>
+        </tr>
+        {% for item in items %}
+            <tr>
+                <td>{{ item[0] }}</td>
+                <td>{{ item[1] }}</td>
+                <td>{{ item[2] }}</td>
+            </tr>
+        {% endfor %}
+    </table>
+
 </center>
 </body>
 </html>
