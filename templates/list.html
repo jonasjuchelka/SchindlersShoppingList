@@ -17,12 +17,23 @@
             <th>Name</th>
         </tr>
         {% for item in items %}
-            <tr>
+            <tr>d
                 <td>{{ item[0] }}</td>
                 <td>{{ item[1] }}</td>
                 <td>{{ item[2] }}</td>
             </tr>
         {% endfor %}
+        <tr>
+            <td>
+                <input type="text" id="itemId" name="itemids" readonly="true">
+            </td>
+            <td>
+                <input type="text" id="listID" readonly="true">
+            </td>
+            <td>
+                <input type="text" id="Name">
+            </td>
+        </tr>
     </table>
 
 </center>
