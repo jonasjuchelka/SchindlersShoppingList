@@ -96,6 +96,11 @@ def get_all_items():
     conn.close()
     return items
 
+def add_item():
+    conn = sqlite3.connect(DB_PATH)
+    cursor = conn.cursor()
+    list_id = cursor.execute("SELECT MAX(list_number) FROM lists").fetchone()[0]
+    cursor.execute("INSERT INTO items (list_id, name) VALUES (?, ?)", (1, list.html))
 
 if __name__ == "__main__":
     seed_db()

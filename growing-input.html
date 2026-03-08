@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+  <meta charset="UTF-8">
+  <title>Auto-wachsendes Textfeld</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 60px 20px;
+      background: #f5f5f5;
+    }
+
+    h2 { margin-bottom: 30px; color: #333; }
+
+    /* === OPTION 1: textarea === */
+    textarea.auto-grow {
+      width: 300px;
+      min-height: 40px;
+      max-height: 300px;
+      padding: 10px 14px;
+      font-size: 16px;
+      border: 2px solid #ccc;
+      border-radius: 8px;
+      resize: none;
+      overflow: hidden;
+      line-height: 1.5;
+      transition: border-color 0.2s;
+      box-sizing: border-box;
+    }
+
+    textarea.auto-grow:focus {
+      outline: none;
+      border-color: #6c63ff;
+    }
+
+    /* === OPTION 2: contenteditable div (wirkt wie input) === */
+    .fake-input {
+      display: inline-block;
+      min-width: 80px;
+      max-width: 400px;
+      padding: 8px 12px;
+      font-size: 16px;
+      border: 2px solid #ccc;
+      border-radius: 8px;
+      transition: min-width 0.2s, border-color 0.2s;
+      white-space: nowrap;
+      overflow: hidden;
+    }
+
+    .fake-input:focus {
+      outline: none;
+      border-color: #6c63ff;
+    }
+
+    .fake-input:empty::before {
+      content: attr(data-placeholder);
+      color: #aaa;
+    }
+
+    .label {
+      font-size: 13px;
+      color: #888;
+      margin: 8px 0 16px;
+    }
+
+    hr { width: 100%; border: none; border-top: 1px solid #ddd; margin: 30px 0; }
+  </style>
+</head>
+<body>
+
+  <h2>Auto-wachsendes Textfeld</h2>
+
+  <!-- OPTION 1: Mehrzeilig (textarea) -->
+  <p style="color:#555; font-weight:bold;">Option A – mehrzeilig (textarea)</p>
+  <textarea class="auto-grow" placeholder="Schreib was..."></textarea>
+  <p class="label">Wächst nach unten, wenn du Enter drückst oder viel tippst</p>
+
+  <hr>
+
+  <!-- OPTION 2: Einzeilig (contenteditable) -->
+  <p style="color:#555; font-weight:bold;">Option B – einzeilig (wie input)</p>
+  <div class="fake-input" contenteditable="true" data-placeholder="Schreib was..."></div>
+  <p class="label">Wächst nach rechts – perfekt als Ersatz für &lt;input type="text"&gt;</p>
+
+  <script>
+    // Option A: textarea wächst automatisch
+    document.querySelectorAll('textarea.auto-grow').forEach(el => {
+      el.addEventListener('input', () => {
+        el.style.height = 'auto';
+        el.style.height = el.scrollHeight + 'px';
+      });
+    });
+
+    
+    // Option B: contenteditable braucht kein extra JS – wächst von selbst
+  </script>
+
+</body>
+</html>

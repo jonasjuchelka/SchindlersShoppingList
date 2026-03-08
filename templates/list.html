@@ -2,40 +2,44 @@
 <html lang="en">
 <head>
     <meta charset="UTF-8">
-    <title>Title</title>
+    <title>Schindlers Shopping List</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body>
-<center>
-    <h1>
-        Schindlers Shopping List
-</h1>
-    <table>
-        <tr>
-            <th>ID</th>
-            <th>List Number</th>
-            <th>Name</th>
-        </tr>
-        {% for item in items %}
-            <tr>d
-                <td>{{ item[0] }}</td>
-                <td>{{ item[1] }}</td>
-                <td>{{ item[2] }}</td>
+    <div class="center">
+        <h1>
+            Schindlers Shopping List
+    </h1>
+        <table id="complete-list">
+            <tr>
+                <th colspan="6">ID</th>
+                <th colspan="6">List Number</th>
+                <th colspan="6">Name</th>
             </tr>
-        {% endfor %}
-        <tr>
-            <td>
-                <input type="text" id="itemId" name="itemids" readonly="true">
-            </td>
-            <td>
-                <input type="text" id="listID" readonly="true">
-            </td>
-            <td>
-                <input type="text" id="Name">
-            </td>
-        </tr>
-    </table>
+            {% for item in items %}
+                <tr>
+                    <td colspan="6">{{ item[0] }}</td>
+                    <td colspan="6">{{ item[1] }}</td>
+                    <td colspan="6">{{ item[2] }}</td>
+                </tr>
+            {% endfor %}
+            <tr>
+                <td colspan="6">
+                    <input  type="text" class="last-row" name="item-id" contenteditable="true" readonly="true" placeholder="testnumber">
+                </td>
+                <td colspan="6" >
+                    <input type="text" class="last-row" name="list-id" contenteditable="true" readonly="true" placeholder="testnumber">
+                </td>
+                <td colspan="6" >
+                    <div class="last-row" contenteditable="true" data-name="new-item"></div>
+                </td>
+                 <td>
+                    <button class="add-element-button" type="submit">Add element</button>
+                 </td>
 
-</center>
+            </tr>
+        </table>
+
+    </div>
 </body>
 </html>

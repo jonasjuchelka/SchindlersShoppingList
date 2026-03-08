@@ -1,7 +1,15 @@
+/*
 body {
     background-color: #faf9f5;
     color: #3D3D3A;
 }
+*/
+
+body {
+    background-color: #3D3D3A;
+    color: #faf9f5;
+}
+
 
 h1 {
     font-family: "Apple Symbols";
@@ -9,7 +17,7 @@ h1 {
 }
 
 .createList {
-    background-color: #C66140;
+    background-color: #333333;
     background-size: revert;
     color: #faf9f5;
     font-size: 1em;
@@ -24,4 +32,68 @@ h1 {
     cursor: pointer;
 }
 
+complete-list{
+    text-align: center;
+}
 
+td {
+    text-align: center;
+}
+
+.last-row {
+    border: 2px solid greenyellow;
+    padding: 4px 8px;
+    transition: min-width 0.2s, border-color 0.2s;
+    width: 60px;
+    white-space: nowrap;
+    min-height: 40px;
+    max-height: 300px;
+    overflow: hidden; /* box-sizing: border-box; */
+    border-radius: 8px;
+    font-size: 10px;
+    transition: border-color 0.2s;
+    box-sizing: border-box;
+    border-radius: 8px;
+
+}
+
+
+/*
+
+textarea.auto-grow {
+      border-radius: 8px;
+      resize: none;
+      overflow: hidden;
+      line-height: 1.5;
+      transition: border-color 0.2s;
+      box-sizing: border-box;
+    }
+
+ */
+
+.last-row:focus{
+    border-color: greenyellow;
+    border-radius: ;
+}
+
+.add-element-button{
+    background-color: darkorange;
+
+}
+
+.add-element-button:focus{
+    background-color: orange;
+
+}
+body {text-align: center;}
+table {text-align: center}
+
+page-wrap {width: clamp(320px, 90%, 1200px);
+    margin: 0 auto;
+}
+
+.center {
+  display: inline-block;
+  justify-content: center;
+  align-items: center;
+}

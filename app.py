@@ -1,5 +1,5 @@
 from flask import Flask, render_template, redirect, url_for
-from database import exist_db, create_list, DB_PATH, get_items_by_list, get_all_items
+from database import exist_db, create_list, DB_PATH, get_items_by_list, add_item, get_all_items
 
 import sqlite3
 import os
@@ -31,6 +31,8 @@ def showList(list_id):
     conn.close()
 
     return  render_template("list.html", list_info=list_info, list_number=list_number)
+
+
 
 
 
